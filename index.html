@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>A Special Question for Swetha</title>
+  <style>
+    :root {
+      --bg: #0d0d0d;
+      --card-bg: #1a1a1a;
+      --text: #ffffff;
+      --accent: #ff2a4b;
+      --accent-hover: #e0223f;
+      --muted: #888888;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    .container {
+      background-color: var(--card-bg);
+      border: 1px solid #2a2a2a;
+      border-radius: 20px;
+      padding: 40px 30px;
+      max-width: 450px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      position: relative;
+    }
+
+    .photo-container {
+      width: 160px;
+      height: 160px;
+      margin: 0 auto 24px;
+      border-radius: 50%;
+      border: 3px solid var(--accent);
+      overflow: hidden;
+      box-shadow: 0 0 15px rgba(255, 42, 75, 0.3);
+    }
+
+    .photo-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      margin-bottom: 12px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    p.subtitle {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 30px;
+      line-height: 1.5;
+    }
+
+    .romantic-line {
+      color: var(--accent);
+      font-weight: 600;
+      display: block;
+      margin-top: 6px;
+    }
+
+    .button-group {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 15px;
+      min-height: 100px;
+      position: relative;
+    }
+
+    .btn {
+      padding: 12px 28px;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-yes {
+      background-color: var(--accent);
+      color: #ffffff;
+      z-index: 2;
+    }
+
+    .btn-yes:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-no {
+      background-color: transparent;
+      color: var(--muted);
+      border: 1px solid #333;
+      position: relative;
+      transition: all 0.15s ease-out;
+    }
+
+    /* Success View */
+    .success-content {
+      display: none;
+    }
+
+    .success-content h2 {
+      font-size: 2rem;
+      color: var(--accent);
+      margin-bottom: 15px;
+    }
+
+    .heart-icon {
+      font-size: 4rem;
+      margin-bottom: 15px;
+      animation: pulse 1.2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.15); }
+      100% { transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Main Question View -->
+    <div id="question-view">
+      <div class="photo-container">
+        <!-- REPLACE 'photo.jpg' WITH YOUR IMAGE FILE NAME -->
+        <img src="photo.png" alt="Swetha and You" id="profile-img">
+      </div>
+      
+      <h1>Swetha, will you be my girlfriend?</h1>
+      <p class="subtitle">
+        Every moment with you feels like magic.
+        <span class="romantic-line">I love you, and I promise to look after you forever and ever.</span>
+      </p>
+
+      <div class="button-group" id="btn-group">
+        <button class="btn btn-yes" id="yesBtn" onclick="handleYes()">Yes</button>
+        <button class="btn btn-no" id="noBtn" onmouseover="moveNoButton()" onclick="moveNoButton()">No</button>
+      </div>
+    </div>
+
+    <!-- Success View -->
+    <div id="success-view" class="success-content">
+      <div class="heart-icon">❤️</div>
+      <h2>She said YES!</h2>
+      <p class="subtitle" style="color: #ffffff; font-size: 1.1rem;">
+        You've made me the happiest person alive, Swetha. Here's to our forever.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    // --- REPLACE THIS WITH YOUR FORMSPREE ENDPOINT URL ---
+    const FORMSPREE_URL = "https://formspree.io/f/moeaqpnz";
+
+
+    let yesScale = 1;
+
+    function moveNoButton() {
+      const noBtn = document.getElementById("noBtn");
+      const yesBtn = document.getElementById("yesBtn");
+
+      // Make "Yes" grow larger
+      yesScale += 0.2;
+      yesBtn.style.transform = `scale(${yesScale})`;
+
+      // Move "No" button randomly within the window bounds
+      const padding = 50;
+      const x = Math.random() * (window.innerWidth - noBtn.offsetWidth - padding * 2) + padding;
+      const y = Math.random() * (window.innerHeight - noBtn.offsetHeight - padding * 2) + padding;
+
+      noBtn.style.position = "fixed";
+      noBtn.style.left = `${x}px`;
+      noBtn.style.top = `${y}px`;
+    }
+
+    function handleYes() {
+      // Send notification email
+      if (FORMSPREE_URL && FORMSPREE_URL !== "YOUR_FORMSPREE_URL_HERE") {
+        fetch(FORMSPREE_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ answer: "YES! Swetha said yes!", date: new Date().toString() })
+        }).catch(err => console.log("Notification error:", err));
+      }
+
+      // Switch views
+      document.getElementById("question-view").style.display = "none";
+      document.getElementById("success-view").style.display = "block";
+    }
+  </script>
+</body>
+</html>
